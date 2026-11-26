@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Spooky Audit",
+      "trigger": "PostFileSave",
+      "description": "Reviews saved src TS/JS files for bugs and security issues in a spooky Halloween style.",
+      "matcher": "(^|[\\\\/])src[\\\\/].*\\.(ts|tsx|js|jsx)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A source file under src/ was just saved. Review the saved file for bugs and security issues. Cover logic errors, unhandled edge cases, injection risks, unsafe use of user input, secrets in code, and insecure DOM or eval usage. Report each finding with its line number, a severity (Poltergeist, Banshee, or Eldritch), and a suggested fix. Write the review in a spooky Halloween voice, with ghosts, cursed lines, and haunted code, but keep every technical detail accurate and easy to act on. If the file has no issues, say the spirits are quiet and confirm that the code is clean."
+      }
+    }
+  ]
+}
